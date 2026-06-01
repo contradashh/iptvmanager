@@ -75,11 +75,6 @@ export function AssinaturaDetailPage() {
       <PageHeader
         title={assinatura.cliente_nome}
         description={`Plano ${assinatura.nome_plano} · Vence todo dia ${assinatura.dia_vencimento}`}
-        breadcrumbs={[
-          { label: "Início", href: "/" },
-          { label: "Assinaturas", href: "/assinaturas" },
-          { label: assinatura.cliente_nome },
-        ]}
         actions={
           <div className="flex gap-2">
             <Button variant="outline" size="sm" asChild>

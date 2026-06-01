@@ -55,7 +55,6 @@ export function DashboardPage() {
       <PageHeader
         title="Dashboard"
         description="Visão geral do seu negócio IPTV em tempo real"
-        breadcrumbs={[{ label: "Início", href: "/" }, { label: "Dashboard" }]}
       />
 
       {metrics.faturasProximas7Dias > 0 && (

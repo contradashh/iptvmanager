@@ -52,13 +52,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     {
       label: "Operações",
       items: [
-        { title: "Assinaturas IPTV", to: "/assinaturas", icon: Tv },
+        { title: "Assinaturas IPTV", to: "/assinaturas", icon: Tv, end: false},
       ],
     },
     {
       label: "Cadastros",
       items: [
-        { title: "Clientes", to: "/clientes", icon: Users },
+        { title: "Clientes", to: "/clientes", icon: Users, end: false},
       ],
     },
   ]

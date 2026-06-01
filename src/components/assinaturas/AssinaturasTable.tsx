@@ -76,10 +76,6 @@ export function AssinaturasTable() {
       <PageHeader
         title="Assinaturas IPTV"
         description="Planos, credenciais e alertas de vencimento"
-        breadcrumbs={[
-          { label: "Início", href: "/" },
-          { label: "Assinaturas" },
-        ]}
         actions={
           <Button
             onClick={() => {
