@@ -9,14 +9,21 @@ export function montarMensagemCobranca(params: {
   nomePlano: string
   dataVencimento: string
   valor: number
+  linkPagamento?: string | null
 }): string {
-  const vencimento = new Date(params.dataVencimento).toLocaleDateString("pt-BR")
-  return (
+  const vencimento = new Date(params.dataVencimento + "T12:00:00").toLocaleDateString("pt-BR")
+  let msg =
     `Olá ${params.nomeCliente}! 👋\n\n` +
     `Lembrete: sua assinatura IPTV *${params.nomePlano}* vence em *${vencimento}*.\n` +
-    `Valor: R$ ${params.valor.toFixed(2)}\n\n` +
-    `Responda esta mensagem para regularizar o pagamento.`
-  )
+    `Valor: R$ ${params.valor.toFixed(2)}\n`
+
+  if (params.linkPagamento) {
+    msg += `\n💳 Pague online pelo link:\n${params.linkPagamento}\n`
+  } else {
+    msg += `\nResponda esta mensagem para regularizar o pagamento.`
+  }
+
+  return msg
 }
 
 /** Disparo manual via link público do WhatsApp (contingência) */

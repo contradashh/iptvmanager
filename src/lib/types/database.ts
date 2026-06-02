@@ -39,6 +39,8 @@ export interface IptvAssinatura {
   updated_at: string
 }
 
+export type PagoVia = "manual" | "mercadopago"
+
 /** Fatura mensal vinculada à assinatura */
 export interface Cobranca {
   id: string
@@ -50,6 +52,10 @@ export interface Cobranca {
   valor: number
   status_pagamento: StatusPagamento
   pago_em: string | null
+  mp_preference_id: string | null
+  mp_payment_id: string | null
+  link_pagamento: string | null
+  pago_via: PagoVia | null
   created_at: string
   updated_at: string
 }
@@ -117,7 +123,15 @@ export type CobrancaInsert = {
 }
 
 export type CobrancaUpdate = Partial<
-  Pick<CobrancaInsert, "data_vencimento" | "valor" | "status_pagamento" | "pago_em">
+  Pick<
+    CobrancaInsert,
+    "data_vencimento" | "valor" | "status_pagamento" | "pago_em"
+  > & {
+    mp_preference_id: string | null
+    mp_payment_id: string | null
+    link_pagamento: string | null
+    pago_via: PagoVia | null
+  }
 >
 
 export type WhatsappNotificacaoInsert = {

@@ -2,6 +2,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { toast } from "sonner"
 
 import { VencimentoBadge } from "@/components/assinaturas/StatusBadge"
+import { LinkPagamentoButton } from "@/components/cobrancas/LinkPagamentoButton"
 import { WhatsAppCobrancaButton } from "@/components/whatsapp/WhatsAppCobrancaButton"
 import { DataTable } from "@/components/data-table/data-table"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -83,6 +84,13 @@ export function CobrancasTable({
           dataVencimento={row.original.data_vencimento}
           statusPagamento={row.original.status_pagamento}
         />
+      ),
+    },
+    {
+      id: "pagamento",
+      header: "Pagar",
+      cell: ({ row }) => (
+        <LinkPagamentoButton cobranca={row.original} onLinkCreated={onRefresh} />
       ),
     },
     {

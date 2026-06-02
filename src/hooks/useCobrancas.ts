@@ -70,6 +70,7 @@ export function useCobrancasPorAssinatura(assinaturaId: string | undefined) {
     const payload: CobrancaUpdate = {
       status_pagamento: status,
       pago_em: status === "Pago" ? new Date().toISOString() : null,
+      pago_via: status === "Pago" ? "manual" : null,
     }
 
     const { error: updateError } = await supabase
